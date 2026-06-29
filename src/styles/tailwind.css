@@ -1,0 +1,471 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* eslint-disable */
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* stylelint-enable */
+/* eslint-enable */
+
+@layer base {
+    :root {
+        /* Primary (Soft Deep Blue) */
+        --color-primary: #1E3A8A; /* deep, calm blue */
+        --color-primary-foreground: #FFFFFF; /* white */
+
+        /* Secondary (Muted Blue-Grey) */
+        --color-secondary: #475569; /* slate blue-grey */
+        --color-secondary-foreground: #FFFFFF; /* white */
+
+        /* Accent (Soft Orange) */
+        --color-accent: #F4A259; /* gentle orange accent */
+        --color-accent-foreground: #0F172A; /* dark text for contrast */
+
+        /* Background & Text */
+        --color-background: #F7FAFC; /* very light blue-tinted background */
+        --color-foreground: #0F172A; /* deep slate text */
+
+        /* Surfaces */
+        --color-card: #FFFFFF; /* clean white cards */
+        --color-card-foreground: #0F172A;
+
+        /* Popovers */
+        --color-popover: #FFFFFF;
+        --color-popover-foreground: #0F172A;
+
+        /* Muted Areas */
+        --color-muted: #E2E8F0; /* soft neutral */
+        --color-muted-foreground: #4B5563; /* muted text */
+
+        /* Status Colors */
+        --color-destructive: #DC2626; /* red-600 */
+        --color-destructive-foreground: #FFFFFF;
+
+        --color-success: #059669; /* emerald-600 */
+        --color-success-foreground: #FFFFFF;
+
+        --color-warning: #D97706; /* amber-600 */
+        --color-warning-foreground: #FFFFFF;
+
+        --color-error: #DC2626; /* red-600 */
+        --color-error-foreground: #FFFFFF;
+
+        /* Borders & Inputs */
+        --color-border: #E2E8F0; /* slate-200 */
+        --color-input: #E2E8F0; /* slate-200 */
+
+        /* Focus Ring */
+        --color-ring: #1E3A8A; /* match primary for focus */
+
+        /* Semantic Text */
+        --color-text-primary: #0F172A;
+        --color-text-secondary: #4B5563;
+
+        /* Border Radius */
+        --radius-sm: 0.375rem; /* 6px */
+        --radius-md: 0.5rem;   /* 8px */
+        --radius-lg: 0.75rem;  /* 12px */
+        --radius-xl: 1rem;     /* 16px */
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: "Inter", system-ui, sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: "Inter", system-ui, sans-serif;
+        font-weight: 600;
+    }
+
+    .font-mono {
+        font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+}
+
+@layer utilities {
+    .glass-morphism {
+        backdrop-filter: blur(4px);
+        background-color: rgb(255 255 255 / 0.8);
+        border-color: var(--color-border);
+    }
+
+    .dark .glass-morphism {
+        background-color: rgb(15 23 42 / 0.85);
+        border-color: rgb(51 65 85 / 0.8);
+    }
+
+    .glass-morphism-dark {
+        backdrop-filter: blur(4px);
+        background-color: rgb(30 41 59 / 0.9);
+        border: 1px solid rgb(51 65 85 / 0.6);
+    }
+
+    .shimmer {
+        background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.4) 50%,
+                transparent 100%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    .pulse-subtle {
+        animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse-subtle {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.8;
+        }
+    }
+
+    .transition-spring {
+        transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Hero background slow pan animation */
+    @keyframes bg-pan-x {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    .animate-bg-pan-x {
+        animation: bg-pan-x 30s linear infinite;
+        background-size: 140% 140%;
+    }
+
+    /* Home hero animations: small car (may be unused now but kept for flexibility) */
+    @keyframes car-drive {
+        0% {
+            transform: translateX(0);
+        }
+        50% {
+            transform: translateX(60%);
+        }
+        100% {
+            transform: translateX(0);
+        }
+    }
+
+    .animate-car-drive {
+        animation: car-drive 6s ease-in-out infinite;
+    }
+
+    @keyframes card-slide {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-25%);
+        }
+    }
+
+    .animate-card-slide {
+        animation: card-slide 20s linear infinite;
+    }
+
+    /* Premium city road hero background */
+    @keyframes city-pan {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-5%);
+        }
+    }
+
+    .animate-city-pan {
+        animation: city-pan 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes light-trails {
+        0% {
+            transform: translateX(-15%);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 0.9;
+        }
+
+        70% {
+            opacity: 0.7;
+        }
+
+        100% {
+            transform: translateX(115%);
+            opacity: 0;
+        }
+    }
+
+    .animate-light-trails {
+        animation: light-trails 4.5s linear infinite;
+    }
+
+    @keyframes traffic-blink {
+        0%,
+        55% {
+            opacity: 0.2;
+        }
+
+        65%,
+        90% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0.3;
+        }
+    }
+
+    .animate-traffic-blink {
+        animation: traffic-blink 3s ease-in-out infinite;
+    }
+
+    /* Search bar emerge from center with dramatic effect - no blur, using graphics */
+    @keyframes emergeFromCenter {
+        0% {
+            opacity: 0;
+            transform: scale(0.6) translateY(20px);
+        }
+        50% {
+            opacity: 0.7;
+            transform: scale(1.05) translateY(-5px);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    /* Expanding rings effect for emergence */
+    @keyframes expandRing {
+        0% {
+            transform: scale(0.8);
+            opacity: 0.8;
+        }
+        100% {
+            transform: scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    .expand-ring {
+        animation: expandRing 1.5s ease-out forwards;
+    }
+
+    .animate-emerge-center {
+        animation: emergeFromCenter 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Silver lining shimmer effect */
+    @keyframes silverLining {
+        0% {
+            background-position: -200% center;
+        }
+        100% {
+            background-position: 200% center;
+        }
+    }
+
+    .silver-lining {
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.2) 25%,
+            rgba(192, 192, 192, 0.6) 50%,
+            rgba(255, 255, 255, 0.2) 75%,
+            transparent 100%
+        );
+        background-size: 200% 100%;
+        animation: silverLining 2.5s ease-in-out infinite;
+    }
+
+    /* Highlight glow pulse effect */
+    @keyframes highlightGlow {
+        0%, 100% {
+            box-shadow: 0 0 40px rgba(192, 192, 192, 0.5),
+                        0 0 80px rgba(192, 192, 192, 0.4),
+                        0 0 120px rgba(192, 192, 192, 0.3),
+                        0 0 160px rgba(192, 192, 192, 0.2);
+        }
+        50% {
+            box-shadow: 0 0 60px rgba(192, 192, 192, 0.7),
+                        0 0 120px rgba(192, 192, 192, 0.5),
+                        0 0 180px rgba(192, 192, 192, 0.4),
+                        0 0 240px rgba(192, 192, 192, 0.25);
+        }
+    }
+
+    .highlight-glow {
+        animation: highlightGlow 3s ease-in-out infinite;
+    }
+
+    /* Floating particles */
+    @keyframes floatParticle {
+        0%, 100% {
+            transform: translateY(0) translateX(0);
+            opacity: 0.4;
+        }
+        50% {
+            transform: translateY(-20px) translateX(10px);
+            opacity: 0.7;
+        }
+    }
+
+    .animate-float-particle {
+        animation: floatParticle 6s ease-in-out infinite;
+    }
+
+    /* Pulse animation for icons */
+    @keyframes pulse-glow {
+        0%, 100% {
+            opacity: 0.6;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+    }
+
+    .animate-pulse-glow {
+        animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    /* Rotate animation for decorative elements */
+    @keyframes rotate-slow {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .animate-rotate-slow {
+        animation: rotate-slow 20s linear infinite;
+    }
+
+    /* Slide in animation for elements */
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-slide-in-up {
+        animation: slideInUp 0.6s ease-out forwards;
+    }
+
+    /* Shimmer effect for cards */
+    @keyframes shimmer {
+        0% {
+            background-position: -1000px 0;
+        }
+        100% {
+            background-position: 1000px 0;
+        }
+    }
+
+    .shimmer-bg {
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        background-size: 1000px 100%;
+        animation: shimmer 3s infinite;
+    }
+
+    /* Prevent horizontal overflow on mobile */
+    @media (max-width: 1024px) {
+        .hero-section {
+            overflow-x: hidden;
+        }
+    }
+
+    /* Responsive adjustments for hero section */
+    @media (max-width: 640px) {
+        .hero-grid {
+            grid-template-columns: 1fr;
+        }
+
+        /* Slightly faster animation on mobile */
+        .animate-emerge-center {
+            animation-duration: 1s;
+        }
+
+        .highlight-glow {
+            animation-duration: 4s;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .hero-grid {
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        }
+    }
+
+    /* Respect user motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+        .animate-emerge-center,
+        .silver-lining,
+        .highlight-glow,
+        .animate-float-particle,
+        .expand-ring,
+        .animate-pulse-glow,
+        .animate-rotate-slow,
+        .animate-slide-in-up,
+        .shimmer-bg {
+            animation: none;
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+    }
+}
